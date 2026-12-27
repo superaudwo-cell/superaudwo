@@ -5,17 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>나의 자료실</title>
   <style>
-    body { max-width: 700px; margin: 60px auto; padding: 0 20px; font-family: sans-serif; line-height: 1.7; color: #222; }
+    body { max-width: 700px; margin: 60px auto; padding: 0 20px; font-family: sans-serif; line-height: 1.7; color: #222; }    .header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
     h1 { color: #3158b8; }
+    .upload { flex-shrink: 0; display: inline-block; padding: 6px 12px; border: 1px solid #3158b8; border-radius: 6px; color: #3158b8; text-decoration: none; font-size: 14px; font-weight: 600; }
+    .upload:hover { background: #f0f4ff; }
+    @media (max-width: 360px) { .header { flex-wrap: wrap; } }
     li { margin: 12px 0; overflow-wrap: anywhere; }
   </style>
 </head>
 <body>
-  <h1>📚 나의 자료실</h1>
+  <div class="header"><h1>📚 나의 자료실</h1><a class="upload" href="https://github.com/superaudwo-cell/superaudwo/upload/main">파일 올리기</a></div>
   <p>필요한 자료를 아래에서 확인하세요.</p>
   <p id="status" role="status">파일 목록을 불러오는 중입니다.</p>
   <ul id="files"></ul>
-  <p><a href="https://github.com/superaudwo-cell/superaudwo/upload/main">파일 올리기</a></p>
+  
   <script>
     async function loadFiles() {
       const status = document.getElementById('status');
