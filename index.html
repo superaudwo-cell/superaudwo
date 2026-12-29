@@ -34,7 +34,17 @@
           const link = document.createElement('a');
           link.textContent = file.name;
           link.href = file.download_url;
+          const remove = document.createElement('a');
+          remove.href = file.html_url;
+          remove.textContent = '삭제';
+          remove.setAttribute('aria-label', file.name + ' 삭제 화면 열기');
+          remove.title = 'GitHub에서 파일 삭제하기';
+          remove.style.cssText = 'margin-left:12px; padding:3px 8px; border:1px solid #d7a0a0; border-radius:5px; color:#a43434; font-size:13px; text-decoration:none; white-space:nowrap;';
           item.appendChild(link);
+          
+          
+          item.appendChild(link);
+          item.appendChild(remove);
           list.appendChild(item);
         }
         status.textContent = files.length ? '' : '아직 등록된 파일이 없습니다.';
